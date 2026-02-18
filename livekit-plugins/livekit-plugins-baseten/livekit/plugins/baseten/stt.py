@@ -19,7 +19,7 @@ This plugin connects to Baseten's Whisper Streaming WebSocket endpoint
 
 Endpoint URL formats:
     - Truss:  ``wss://model-{model_id}.api.baseten.co/environments/production/websocket``
-    - Chain:  ``wss://chain-{chain_id}.api.baseten.co/environments/production/run_remote``
+    - Chain:  ``wss://chain-{chain_id}.api.baseten.co/environments/production/websocket``
 
 The WebSocket protocol is:
     1. Connect with ``Authorization: Api-Key <api_key>`` header.
@@ -138,7 +138,7 @@ class STT(stt.STT):
 
     3. ``chain_id`` – auto-constructs a **chain** endpoint URL::
 
-           wss://chain-{chain_id}.api.baseten.co/environments/production/run_remote
+           wss://chain-{chain_id}.api.baseten.co/environments/production/websocket
 
     If none of the above are provided, the ``BASETEN_MODEL_ENDPOINT`` environment
     variable is used as a fallback.
@@ -174,7 +174,7 @@ class STT(stt.STT):
         "wss://model-{model_id}.api.baseten.co/environments/production/websocket"
     )
     _CHAIN_URL_TEMPLATE = (
-        "wss://chain-{chain_id}.api.baseten.co/environments/production/run_remote"
+        "wss://chain-{chain_id}.api.baseten.co/environments/production/websocket"
     )
 
     def __init__(
